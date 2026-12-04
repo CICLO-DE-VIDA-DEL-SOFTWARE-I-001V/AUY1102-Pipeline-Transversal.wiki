@@ -49,34 +49,37 @@ El objetivo central consistió en consolidar un flujo profesional DevSecOps de p
 
 - **Visibilidad y permisos (Access):** Repositorio público bajo la organización `CICLO-DE-VIDA-DEL-SOFTWARE-I-001V` con permisos Admin para Isidro Benítez (`isidro-benitez`) y Rafael Heneche (`raheneche`).
 
-  !<img width="462" height="578" alt="image" src="https://github.com/user-attachments/assets/ece3320d-6f92-4f85-ad10-fc166d2a8072" />
-
+   <img width="711" height="888" alt="image" src="https://github.com/user-attachments/assets/2933832c-3774-4c59-ab01-c44a90abbbcc" />
 
   *Figura 1. Settings → Collaborators and teams: repositorio público y administración colaborativa.*
 
 - **GitHub Advanced Security (GHAS):** Activados Dependency graph, Dependabot alerts, Dependabot security updates, CodeQL Default setup, Secret Protection y Push protection.
 
-  ![Figura 2](images/figura-02.png)
+   <img width="843" height="1053" alt="image" src="https://github.com/user-attachments/assets/daae06f3-9784-4bcf-b4e5-f7684ca7a3ee" />
 
   *Figura 2. GHAS: Dependency graph, Dependabot alerts y security updates activos.*
 
-  ![Figura 3](images/figura-03.png)
+    
+<img width="889" height="1110" alt="image" src="https://github.com/user-attachments/assets/7a9f382b-9397-4006-9fd9-3b96930a2d84" />
 
   *Figura 3. GHAS: CodeQL, Secret Protection y Push protection habilitados.*
 
 - **Environment `production` (Parte 4):** Creado en Settings → Environments con Required reviewers (`isidro-benitez` y `raheneche`) para bloquear todo despliegue simulado hasta contar con aprobación humana explícita.
 
-  ![Figura 4](images/figura-04.png)
+   
+<img width="886" height="1106" alt="image" src="https://github.com/user-attachments/assets/56a7fd37-8956-46af-b83a-3055c850f7f1" />
 
   *Figura 4. GitHub Environment `production` configurado con Required reviewers.*
 
 - **Branch Protection Rule en `main` (Parte 4):** Regla clásica activa sobre `main` exigiendo Pull Request, Required approvals: 1, Dismiss stale pull request approvals, Require status checks to pass before merging y Require branches to be up to date.
 
-  ![Figura 5](images/figura-05.png)
+   
+<img width="901" height="1125" alt="image" src="https://github.com/user-attachments/assets/1a241d1c-4afe-42f0-b0a4-f756a5587e4c" />
 
   *Figura 5. Regla de protección activa sobre la rama `main`.*
 
-  ![Figura 6](images/figura-06.png)
+   
+<img width="925" height="1155" alt="image" src="https://github.com/user-attachments/assets/d3c55d89-b976-41a8-8ef4-f46a4d29b82c" />
 
   *Figura 6. Detalle de restricciones configuradas para `main`.*
 
@@ -84,27 +87,32 @@ El objetivo central consistió en consolidar un flujo profesional DevSecOps de p
 
 - **SonarCloud:** Se importó `CICLO-DE-VIDA-DEL-SOFTWARE-I-001V/AUY1102-Pipeline-Transversal` bajo la organización `ciclo-de-vida-del-software-i-001v`, desactivando Automatic Analysis para analizar desde GitHub Actions con `coverage/lcov.info`.
 
-  ![Figura 7](images/figura-07.png)
+   
+<img width="821" height="1025" alt="image" src="https://github.com/user-attachments/assets/0aad164b-4473-4848-9881-88296f705ab0" />
 
   *Figura 7. SonarCloud: Automatic Analysis desactivado para análisis basado en CI.*
 
-  ![Figura 8](images/figura-08.png)
+   
+<img width="820" height="1024" alt="image" src="https://github.com/user-attachments/assets/2147b595-592f-44d2-8ab9-f51e1c2f4379" />
 
   *Figura 8. Project Information confirmando projectKey y organization en SonarCloud.*
 
 - **Docker Hub:** Se creó el repositorio público `isidrobenitez/auy1102-pipeline-transversal` en Docker Hub para recibir las imágenes verificadas por pruebas y escaneos.
 
-  ![Figura 9](images/figura-09.png)
+   
+<img width="901" height="1125" alt="image" src="https://github.com/user-attachments/assets/372af436-64f7-4ee3-bb68-9269e2d2d5dc" />
 
   *Figura 9. Repositorio público `isidrobenitez/auy1102-pipeline-transversal` en Docker Hub.*
 
 - **Snyk:** Se autorizó la aplicación OAuth de Snyk sobre la organización, se importó `AUY1102-Pipeline-Transversal` y se confirmó la activación de Snyk Code (SAST).
 
-  ![Figura 10](images/figura-10.png)
+   
+<img width="852" height="1064" alt="image" src="https://github.com/user-attachments/assets/09f1311b-b016-4ae8-9933-9487140e0edd" />
 
   *Figura 10. Proyecto importado y monitoreado en Snyk (Dockerfile, npm, Code analysis).*
 
-  ![Figura 11](images/figura-11.png)
+   
+<img width="892" height="1114" alt="image" src="https://github.com/user-attachments/assets/95c8935b-a53d-416d-9ea0-dbc4b05309dd" />
 
   *Figura 11. Snyk Code (SAST) habilitado en la organización `isidro-benitez`.*
 
@@ -126,19 +134,22 @@ Se implementó el flujo completo GitFlow documentando explícitamente el propós
 
 Adicionalmente, tras la estabilización productiva en v1.1.1 se cerró el PR #5 (`docs/polish-runbook` → `develop`, merge commit `e0b6556`), refinando `README.md` y `docs/GUIA_DEMO_EN_VIVO.md` para mantener en el repositorio únicamente la guía técnica de verificación CI/CD.
 
-![Figura 12](images/figura-12.png)
+<img width="884" height="1104" alt="image" src="https://github.com/user-attachments/assets/89133616-26c5-40b4-a392-8d6cabc1338f" />
 
 *Figura 12. PR #1 (`feature/acceptance-and-cd` → `develop`) de Isidro Benítez.*
 
-![Figura 13](images/figura-13.png)
+
+<img width="878" height="1096" alt="image" src="https://github.com/user-attachments/assets/95d102dd-d296-490e-b650-3047f76caa11" />
 
 *Figura 13. PR #2 (`feature/gitflow-docs` → `develop`) de Rafael Heneche.*
 
-![Figura 14](images/figura-14.png)
+
+<img width="944" height="1179" alt="image" src="https://github.com/user-attachments/assets/ce5a9450-990e-4359-bd83-33a3e597fe33" />
 
 *Figura 14. Esquema completo de ramas GitFlow en GitHub (`main`, `develop`, `feature/*`, `release/*`, `hotfix/*`).*
 
-![Figura 15](images/figura-15.png)
+
+<img width="891" height="1113" alt="image" src="https://github.com/user-attachments/assets/37a7ff16-38f2-4c70-a31f-8764c99195dd" />
 
 *Figura 15. Historial de tags Semantic Versioning en GitHub (v1.0.0 → v1.1.0 → v1.1.1).*
 
@@ -173,11 +184,13 @@ CMD ["node", "dist/server.js"]
 > **Defecto real detectado y corregido por el pipeline (auto-corrección temprana):**
 > Al ejecutar por primera vez el smoke test del contenedor en `develop`, la imagen de producción (`--omit=dev`) falló al iniciar porque `tslib` estaba clasificado en `devDependencies` y Node.js debía escuchar explícitamente en `0.0.0.0` dentro del contenedor. El pipeline interrumpió la publicación en Docker Hub antes de liberar un artefacto roto; se corrigió moviendo `tslib` (`^2.9.1`) a `dependencies`, regenerando `package-lock.json` (commits `18e34de` y `010dc5f`) y verificando `npm audit --omit=dev` con 0 vulnerabilidades.
 
-![Figura 16](images/figura-16.png)
+
+<img width="931" height="1163" alt="image" src="https://github.com/user-attachments/assets/cc6be3ca-8546-4098-b9f6-f1e944544f92" />
 
 *Figura 16. Ejecución en push a `develop` (run 46332286502) 100% aprobada tras la corrección de runtime.*
 
-![Figura 17](images/figura-17.png)
+
+<img width="895" height="1118" alt="image" src="https://github.com/user-attachments/assets/2516f10a-839d-4cee-b15f-f81dc17cf23b" />
 
 *Figura 17. Smoke test en vivo contra el contenedor Docker (`/health` y `/api/validate`) antes de publicar.*
 
@@ -193,15 +206,15 @@ Cada Pull Request hacia `main` activa en paralelo las compuertas obligatorias en
 - **Docker Scout CVE Scan:** Analiza la imagen construida buscando CVEs críticos (`only-severities: critical`, `exit-code: true`), registrando 0C / 0H / 0M / 0L.
 - **CodeQL, Dependabot y Secret Protection (GHAS):** Vigilancia continua del código fuente, alertas automáticas de dependencias y rechazo preventivo de secretos.
 
-![Figura 18](images/figura-18.png)
+<img width="861" height="1075" alt="image" src="https://github.com/user-attachments/assets/01b97b3d-c6ec-4b7c-b2f9-51158df5f131" />
 
 *Figura 18. PR #3 mostrando las 10 compuertas en verde y el bloqueo obligatorio "Review required".*
 
-![Figura 19](images/figura-19.png)
+<img width="861" height="1075" alt="image" src="https://github.com/user-attachments/assets/db3d00a0-af75-4313-ba9c-ec12c621d993" />
 
 *Figura 19. Grafo completo de GitHub Actions en PR #3 hacia `main`.*
 
-![Figura 20](images/figura-20.png)
+<img width="848" height="1059" alt="image" src="https://github.com/user-attachments/assets/ac6a5ba8-79b6-40f0-86b0-7899b7f222d8" />
 
 *Figura 20. Overview de SonarCloud para `CICLO-DE-VIDA-DEL-SOFTWARE-I-001V/AUY1102-Pipeline-Transversal`.*
 
@@ -219,7 +232,7 @@ Antes de publicar en Docker Hub o desplegar en producción simulada, el código 
 | **4. Estrés** | `npm run test:stress` — `test/stress/health.stress.test.ts` | Envían 100 peticiones HTTP concurrentes a `/health` exigiendo 100% HTTP 200 bajo umbral de tiempo (< 5000 ms). |
 | **5. Aceptación** | `npm run test:acceptance` + smoke contenedor | Criterios BDD previos a producción y verificación HTTP en vivo contra el contenedor Docker compilado. |
 
-![Figura 21](images/figura-21.png)
+<img width="1006" height="1256" alt="image" src="https://github.com/user-attachments/assets/03633b7f-b3e5-42c5-a77f-968ffdc32a25" />
 
 *Figura 21. Ejecución automatizada de integración, regresión, estrés y aceptación en GitHub Actions.*
 
@@ -233,51 +246,51 @@ En la ejecución #10 sobre `main` (`46342581598`), el job *Deploy to Simulated P
 {"status":"ok","service":"auy1102-pipeline-transversal","version":"1.1.1","environment":"production"}
 ```
 
-![Figura 22](images/figura-22.png)
+<img width="911" height="1138" alt="image" src="https://github.com/user-attachments/assets/2237371b-99a5-41cf-9825-2a854b8f7eed" />
 
 *Figura 22. Aprobación real de `raheneche` en PR #3 habilitando el merge hacia `main`.*
 
-![Figura 23](images/figura-23.png)
+<img width="1059" height="735" alt="image" src="https://github.com/user-attachments/assets/95a0ca7c-6db2-4261-8b48-eac863eefeec" />
 
 *Figura 23. PR #3 mergeado en `main` (`c9a25e1`).*
 
-![Figura 24](images/figura-24.png)
+<img width="1116" height="775" alt="image" src="https://github.com/user-attachments/assets/4c504b2a-2bed-4686-8771-0d4fd9bd502a" />
 
 *Figura 24. Ejecución de `main` tras v1.1.0 que motivó el hotfix v1.1.1 para el gate de CD.*
 
-![Figura 25](images/figura-25.png)
+<img width="929" height="1160" alt="image" src="https://github.com/user-attachments/assets/98c2f97d-665f-465c-b36c-52032b7b57a3" />
 
 *Figura 25. PR #4 (`hotfix/v1.1.1` → `main`) con 11 checks verdes y Review required.*
 
-![Figura 26](images/figura-26.png)
+<img width="1035" height="719" alt="image" src="https://github.com/user-attachments/assets/5664a6f0-c299-4e6d-bec8-fa126f23f038" />
 
 *Figura 26. Grafo completo de Actions en PR #4.*
 
-![Figura 27](images/figura-27.png)
+<img width="904" height="1129" alt="image" src="https://github.com/user-attachments/assets/482f17a3-12a9-4765-b3b8-9354e9a0296a" />
 
 *Figura 27. PR #4 aprobado por `raheneche` y mergeado a `main` (`34b7ab3`).*
 
-![Figura 28](images/figura-28.png)
+<img width="841" height="1050" alt="image" src="https://github.com/user-attachments/assets/c17d78ad-cd73-4f29-b242-5cdb0f0cad1f" />
 
 *Figura 28. Run #10 en `main` detenido en "Waiting for review" sobre Environment `production`.*
 
-![Figura 29](images/figura-29.png)
+<img width="960" height="1199" alt="image" src="https://github.com/user-attachments/assets/5f9a920b-4c3a-422b-a3ba-11d6a4340e4d" />
 
 *Figura 29. Modal de revisión de despliegue manual en GitHub Actions.*
 
-![Figura 30](images/figura-30.png)
+<img width="887" height="1108" alt="image" src="https://github.com/user-attachments/assets/0d014b19-95af-4387-87d6-2c6417c52c59" />
 
 *Figura 30. Grafo completo en verde en push a `main` tras la aprobación humana.*
 
-![Figura 31](images/figura-31.png)
+<img width="864" height="1079" alt="image" src="https://github.com/user-attachments/assets/c4e16193-0a7b-4e02-90a8-5dbb9672a83f" />
 
 *Figura 31. Step Summary con auditoría de aprobación e imagen desplegada v1.1.1.*
 
-![Figura 32](images/figura-32.png)
+<img width="944" height="1179" alt="image" src="https://github.com/user-attachments/assets/ea0d05f4-d224-4a8c-a915-65631cc076d4" />
 
 *Figura 32. Logs del contenedor de producción simulada respondiendo `/health` (v1.1.1).*
 
-![Figura 33](images/figura-33.png)
+<img width="854" height="1066" alt="image" src="https://github.com/user-attachments/assets/b89f9c6a-befa-4aab-8894-8468d8a60a5a" />
 
 *Figura 33. Etiquetas v1.1.1, develop, latest y v1.1.0 publicadas en Docker Hub.*
 
