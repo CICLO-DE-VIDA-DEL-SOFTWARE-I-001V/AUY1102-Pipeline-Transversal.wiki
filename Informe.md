@@ -128,7 +128,7 @@ Se implementó el flujo completo GitFlow documentando explícitamente el propós
 | **`develop`** | Base de integración | Rama continua desde `main` | Integra features aprobadas y dispara CI + 5 suites + Docker Scout + push Docker Hub (`:develop`). |
 | **`feature/acceptance-and-cd`** | Isidro Benítez | PR #1 → `develop` (`8465ce2`) | Servicio HTTP `/health` y `/api/validate` (`src/app.ts`, `src/server.ts`), 5 niveles de prueba y `deploy-production-sim`. |
 | **`feature/gitflow-docs`** | Rafael Heneche | PR #2 → `develop` (`32fd722`) | Documentación de branching, pipeline, pruebas y guía de demo en vivo directamente en Git (`README.md` + `docs/`). |
-| **`release/v1.1.0`** | Isidro Benítez (aprobó Rafael) | PR #3 → `main` (`c9a25e1`), tag v1.1.0 + back-merge | Bump MINOR a 1.1.0; bloqueo real por Branch Protection hasta aprobación de `raheneche`. |
+| **`release/v1.1.0`** | Isidro Benítez (aprobó Rafael) | PR #3 → `main` (`c9a25e1`), tag v1.1.0 + back-merge | Bump MINOR a 1.1.0; bloqueo por Branch Protection hasta aprobación de `raheneche`. |
 | **`hotfix/v1.1.1`** | Rafael Heneche (aprobó Rafael) | PR #4 → `main` (`34b7ab3`), tag v1.1.1 + back-merge | Bump PATCH a 1.1.1 desde `main`: fix `always()` en `deploy-production-sim`, header `Cache-Control: no-store` y test REG-005. |
 | **`docs/polish-runbook`** | Isidro Benítez | PR #5 → `develop` (`e0b6556`) | Depuración técnica de `README.md` y `docs/GUIA_DEMO_EN_VIVO.md` para dejar en el repositorio únicamente el runbook reproducible CI/CD. |
 
@@ -181,7 +181,7 @@ EXPOSE 3000
 CMD ["node", "dist/server.js"]
 ```
 
-> **Defecto real detectado y corregido por el pipeline (auto-corrección temprana):**
+> **Defecto detectado y corregido por el pipeline (auto-corrección temprana):**
 > Al ejecutar por primera vez el smoke test del contenedor en `develop`, la imagen de producción (`--omit=dev`) falló al iniciar porque `tslib` estaba clasificado en `devDependencies` y Node.js debía escuchar explícitamente en `0.0.0.0` dentro del contenedor. El pipeline interrumpió la publicación en Docker Hub antes de liberar un artefacto roto; se corrigió moviendo `tslib` (`^2.9.1`) a `dependencies`, regenerando `package-lock.json` (commits `18e34de` y `010dc5f`) y verificando `npm audit --omit=dev` con 0 vulnerabilidades.
 
 
@@ -227,7 +227,7 @@ Antes de publicar en Docker Hub o desplegar en producción simulada, el código 
 | Nivel de Prueba | Script / Ubicación | Alcance Verificado |
 |---|---|---|
 | **1. Unitarias** | `npm run test:unit` — `test/value-object`, `quality`, `unit` | Corren dentro del contenedor Docker (`--target test`): Value Objects, `escapeHtml`, consultas SQL seguras, CSRF, `CandidateName` y `resolveRoute`. |
-| **2. Integradas** | `npm run test:integration` — `test/integration/server.integration.test.ts` | Levantan servidor HTTP real en puerto efímero validando `/health` y `/api/validate` con sanitización XSS conjunta. |
+| **2. Integradas** | `npm run test:integration` — `test/integration/server.integration.test.ts` | Levantan servidor HTTP en puerto efímero validando `/health` y `/api/validate` con sanitización XSS conjunta. |
 | **3. Regresión** | `npm run test:regression` — `test/regression/value-object.regression.test.ts` | Aseguran la permanencia de correcciones previas e incorporan REG-005 (cabeceras `X-Content-Type-Options: nosniff` y `Cache-Control: no-store`). |
 | **4. Estrés** | `npm run test:stress` — `test/stress/health.stress.test.ts` | Envían 100 peticiones HTTP concurrentes a `/health` exigiendo 100% HTTP 200 bajo umbral de tiempo (< 5000 ms). |
 | **5. Aceptación** | `npm run test:acceptance` + smoke contenedor | Criterios BDD previos a producción y verificación HTTP en vivo contra el contenedor Docker compilado. |
@@ -236,7 +236,7 @@ Antes de publicar en Docker Hub o desplegar en producción simulada, el código 
 
 *Figura 21. Ejecución automatizada de integración, regresión, estrés y aceptación en GitHub Actions.*
 
-### 6.1 Ciclo Real de Release v1.1.0, Hotfix v1.1.1 y Aprobación en Environment `production`
+### 6.1 Ciclo de Release v1.1.0, Hotfix v1.1.1 y Aprobación en Environment `production`
 
 Tras el merge de `release/v1.1.0` (PR #3, aprobado por `raheneche`), se identificó en push a `main` que GitHub Actions omitía `deploy-production-sim` debido a que sus dependencias PR-only (`sonarcloud`, `snyk`, `dependency-review`) habían quedado en estado `skipped`. Mediante la rama `hotfix/v1.1.1` (autoría de Rafael Heneche, commit `6b50392`) se corrigió el condicional `if: always() && ...` en `deploy-production-sim`, se endurecieron las respuestas HTTP con `Cache-Control: no-store` y se promovió el PR #4 con aprobación de Rafael.
 
@@ -248,7 +248,7 @@ En la ejecución #10 sobre `main` (`46342581598`), el job *Deploy to Simulated P
 
 <img width="911" height="1138" alt="image" src="https://github.com/user-attachments/assets/2237371b-99a5-41cf-9825-2a854b8f7eed" />
 
-*Figura 22. Aprobación real de `raheneche` en PR #3 habilitando el merge hacia `main`.*
+*Figura 22. Aprobación de `raheneche` en PR #3 habilitando el merge hacia `main`.*
 
 <img width="1059" height="735" alt="image" src="https://github.com/user-attachments/assets/95a0ca7c-6db2-4261-8b48-eac863eefeec" />
 
